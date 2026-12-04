@@ -21,5 +21,6 @@
   "LOOP_MODE_ALL": "Все",
   "MESSAGE_SEND_PRIVATE_MESSAGE": "✅ Я отправил вам название трека в личные сообщения",
   "MESSAGE_SET_LOOP_MODE": "✅ Выбран режим повтора: `{{mode}}`",
-  "MESSAGE_SPECIFIC_CHANNEL_WARN": "❌ В этом канале нельзя использовать команды. Пожалуйста, перейдите в текстовый канал <#{{channelId}}>."
+  "MESSAGE_SPECIFIC_CHANNEL_WARN": "❌ В этом канале нельзя использовать команды. Пожалуйста, перейдите в текстовый канал <#{{channelId}}>.",
+  "MESSAGE_TRACK_EXCEPTION": "⚠️ Пропускаю **{{title}}**: трек не удалось воспроизвести. ({{reason}})"
 }

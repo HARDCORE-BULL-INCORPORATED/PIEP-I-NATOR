@@ -36,7 +36,9 @@ SoundCloud source cannot decode. [soundy-plugin](https://github.com/lpaiu-cs/sou
 replaces it.
 
 The plugin jar is committed at `server/plugins/soundy-plugin-1.1.1.jar` (MIT,
-SHA-256 `1fd0c2f41f214ffb8b33fe744584b1efbbe14edbd31ef7c4cb73f7fd4df4f5ac`).
+SHA-256 `5c006e84e06a94b593efa21cdedd7e2994f28e9ed565f71680ecaf0b4065f17b`).
+It is built from soundy-plugin `main` at commit `c023f536`, because the newest
+release (`v1.1.1`) does not yet reject DRM-protected tracks at load time.
 Lavalink loads it from the `plugins` directory automatically. Do not add it to
 `lavalink.plugins`: Soundy is not published to a Maven repository that Lavalink
 can download from.
@@ -58,6 +60,13 @@ Soundy handles tracks, sets/playlists, likes, short links, and `scsearch:`. To
 update it, replace the jar with a newer release from the
 [Releases](https://github.com/lpaiu-cs/soundy-plugin/releases) page and restart
 Lavalink. Keep exactly one `soundy-plugin-*.jar` in `server/plugins`.
+
+SoundCloud serves many popular tracks only as FairPlay-encrypted HLS, which no
+server-side player can decrypt. This build rejects those tracks at load time
+with an `UnplayableTrackException` carrying a `soundy={"code":"SOUNDCLOUD_DRM",...}`
+payload. The bot reads the code from the Lavalink error, searches YouTube for the
+title and author instead, and tells the channel about the substitution. Do not
+expect SoundCloud playback for DRM tracks; falling back is the intended behavior.
 
 ---
 

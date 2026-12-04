@@ -21,5 +21,6 @@
   "LOOP_MODE_ALL": "전체 반복",
   "MESSAGE_SEND_PRIVATE_MESSAGE": "✅ DM으로 음악 제목을 보냈습니다",
   "MESSAGE_SET_LOOP_MODE": "✅ 반복 모드를 `{{mode}}`(으)로 설정했습니다",
-  "MESSAGE_SPECIFIC_CHANNEL_WARN": "❌ 이 채널에서는 명령을 실행할 수 없습니다. <#{{channelId}}> 채널을 사용하세요."
+  "MESSAGE_SPECIFIC_CHANNEL_WARN": "❌ 이 채널에서는 명령을 실행할 수 없습니다. <#{{channelId}}> 채널을 사용하세요.",
+  "MESSAGE_TRACK_EXCEPTION": "⚠️ **{{title}}**을(를) 재생할 수 없어 건너뜁니다. ({{reason}})"
 }

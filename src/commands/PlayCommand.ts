@@ -4,6 +4,7 @@ import { BaseCommand } from './base/BaseCommand.js';
 import { CommandCategory, DJModeEnum, LoadType } from '../@types/index.js';
 import { embeds } from '../embeds/index.js';
 import { isUserInBlacklist } from '../utils/functions/isUserInBlacklist.js';
+import { searchWithSoundCloudFallback } from '../utils/functions/soundy.js';
 import { DJManager } from '../lib/DjManager.js';
 import { QueueLimitManager } from '../lib/QueueLimitManager.js';
 
@@ -52,10 +53,10 @@ export class PlayCommand extends BaseCommand {
             return;
         }
 
-        // Search for tracks
-        let res;
+        // Search for tracks, retrying rejected SoundCloud links on YouTube
+        let search;
         try {
-            res = await client.lavashark.search(str);
+            search = await searchWithSoundCloudFallback(client, str);
         } catch (error) {
             console.error(error);
             bot.logger.error( bot.shardId, `Search Error: ${error}`);
@@ -65,9 +66,17 @@ export class PlayCommand extends BaseCommand {
             return;
         }
 
+        const res = search.result;
+
         // Handle search results
         if (res.loadType === LoadType.ERROR) {
             bot.logger.error( bot.shardId, `Search Error: ${JSON.stringify(res)}`);
+            if (search.unplayable) {
+                await context.replyEphemeralError(bot, context.t('commands:ERROR_PLAY_SOUNDCLOUD_UNPLAYABLE', {
+                    code: search.unplayable.code
+                }));
+                return;
+            }
             await context.replyEphemeralError(bot, context.t('commands:ERROR_PLAY_SEARCH', {
                 reason: (res as any).data?.message
             }));
@@ -106,8 +115,13 @@ export class PlayCommand extends BaseCommand {
         // Add tracks to queue
         await this.#addTracksToQueue(bot, client, context, player, res, limitCheck.tracksToAdd);
 
-        // React to indicate success (text commands only)
-        if (context.isMessage()) {
+        // React to indicate success only when the requested track itself was added
+        if (search.usedFallback) {
+            await context.replyWarning(bot, context.t('commands:MESSAGE_PLAY_SOUNDCLOUD_FALLBACK', {
+                title: res.tracks[0].title
+            }));
+        }
+        else if (context.isMessage()) {
             await context.react('👍');
         }
         else {

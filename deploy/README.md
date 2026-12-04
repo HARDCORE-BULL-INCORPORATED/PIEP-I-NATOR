@@ -101,7 +101,8 @@ using the bundled one.
 ## SoundCloud
 
 The committed `server/plugins/soundy-plugin-1.1.1.jar` replaces Lavalink's
-built-in SoundCloud source.
+built-in SoundCloud source. It is built from soundy-plugin `main` at commit
+`c023f536`; the `v1.1.1` release predates DRM detection.
 
 `deploy/docker-compose.yml` enables Soundy and disables the built-in source with
 environment overrides, so the server's gitignored `application.yml` does not
@@ -120,6 +121,12 @@ plugins:
 
 Redeploy with `docker compose up -d --build` so the plugin mount and environment
 overrides take effect.
+
+SoundCloud now serves many popular tracks only as FairPlay-encrypted HLS, which
+cannot be played server-side. The committed build rejects those tracks when a
+direct link is loaded. The bot then searches YouTube using the track's title and
+author, plays the first result, and posts a notice in the channel. SoundCloud
+search (`scsearch:`) skips DRM tracks instead of returning them.
 
 ## Notes
 

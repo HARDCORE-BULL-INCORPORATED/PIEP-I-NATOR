@@ -7,6 +7,7 @@ import { PlayerDestroyEvent } from './PlayerDestroyEvent.js';
 import { QueueEndEvent } from './QueueEndEvent.js';
 import { TrackAddEvent } from './TrackAddEvent.js';
 import { TrackEndEvent } from './TrackEndEvent.js';
+import { TrackExceptionEvent } from './TrackExceptionEvent.js';
 import { TrackStartEvent } from './TrackStartEvent.js';
 
 import type { LavaSharkEventRegistry } from './base/LavaSharkEventRegistry.js';
@@ -34,5 +35,6 @@ export function registerAllLavaSharkEvents(registry: LavaSharkEventRegistry, _bo
     registry.register(new QueueEndEvent());
     registry.register(new TrackAddEvent());
     registry.register(new TrackEndEvent());
+    registry.register(new TrackExceptionEvent());
     registry.register(new TrackStartEvent());
 }
